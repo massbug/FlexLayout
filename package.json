@@ -1,6 +1,6 @@
 {
-    "name": "flexlayout-react",
-    "version": "0.7.15",
+    "name": "@massbug/flexlayout-react",
+    "version": "0.0.1",
     "description": "A multi-tab docking layout manager",
     "main": "lib/index.js",
     "types": "./declarations/index.d.ts",
@@ -37,8 +37,8 @@
         "cypress-firefox": "cypress open-ct --browser firefox",
         "test": "cypress run --component"
     },
-    "author": "Caplin Systems Ltd",
-    "repository": "https://github.com/caplin/FlexLayout",
+    "author": "massbug",
+    "repository": "https://github.com/massbug/FlexLayout",
     "license": "ISC",
     "peerDependencies": {
         "react": "^18.0.0",

@@ -148,6 +148,10 @@ export const TabButton = (props: ITabButtonProps) => {
         }
     }
 
+    if (node.isEnableClose()) {
+        classNames += " " + cm(CLASSES.FLEXLAYOUT__TAB_BUTTON__CLOSABLE);
+    }  
+
     if (node.getClassName() !== undefined) {
         classNames += " " + node.getClassName();
     }

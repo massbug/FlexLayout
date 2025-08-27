@@ -50,7 +50,10 @@ export const Splitter = (props: ISplitterProps) => {
         const rootdiv = layout.getRootDiv();
         outlineDiv.current = layout.getCurrentDocument()!.createElement("div");
         outlineDiv.current.style.position = "absolute";
-        outlineDiv.current.className = layout.getClassName(CLASSES.FLEXLAYOUT__SPLITTER_DRAG);
+        outlineDiv.current.className =
+            layout.getClassName(CLASSES.FLEXLAYOUT__SPLITTER_DRAG) +
+            " " +
+            layout.getClassName(node.getOrientation() === Orientation.HORZ ? CLASSES.FLEXLAYOUT__SPLITTER_DRAG_HORZ : CLASSES.FLEXLAYOUT__SPLITTER_DRAG_VERT);
         outlineDiv.current.style.cursor = node.getOrientation() === Orientation.HORZ ? "ns-resize" : "ew-resize";
         const r = node.getRect();
         if (node.getOrientation() === Orientation.VERT && r.width < 2) {

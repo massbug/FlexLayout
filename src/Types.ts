@@ -49,10 +49,13 @@ export enum CLASSES {
     FLEXLAYOUT__SPLITTER_ = "flexlayout__splitter_",
     FLEXLAYOUT__SPLITTER_BORDER = "flexlayout__splitter_border",
     FLEXLAYOUT__SPLITTER_DRAG = "flexlayout__splitter_drag",
+    FLEXLAYOUT__SPLITTER_DRAG_HORZ = "flexlayout__splitter_drag_horz",  
+    FLEXLAYOUT__SPLITTER_DRAG_VERT = "flexlayout__splitter_drag_vert",
 
     FLEXLAYOUT__TAB = "flexlayout__tab",
 
     FLEXLAYOUT__TABSET = "flexlayout__tabset",
+    FLEXLAYOUT__TABSET_OVERFLOWED = "flexlayout__tabset-overflowed",
     FLEXLAYOUT__TABSET_HEADER = "flexlayout__tabset_header",
     FLEXLAYOUT__TABSET_HEADER_SIZER = "flexlayout__tabset_header_sizer",
     FLEXLAYOUT__TABSET_HEADER_CONTENT = "flexlayout__tabset_header_content",
@@ -62,6 +65,7 @@ export enum CLASSES {
     FLEXLAYOUT__TABSET_TAB_DIVIDER = "flexlayout__tabset_tab_divider",
 
     FLEXLAYOUT__TABSET_CONTENT = "flexlayout__tabset_content",
+    FLEXLAYOUT__TABSET_TABBAR_HOVER_SHOW_TOOLBAR = "flexlayout__tabset_tabbar_hover_show_toolbar",
     FLEXLAYOUT__TABSET_TABBAR_INNER = "flexlayout__tabset_tabbar_inner",
     FLEXLAYOUT__TABSET_TABBAR_INNER_ = "flexlayout__tabset_tabbar_inner_",
     FLEXLAYOUT__TABSET_TABBAR_INNER_TAB_CONTAINER = "flexlayout__tabset_tabbar_inner_tab_container",
@@ -69,11 +73,13 @@ export enum CLASSES {
 
     FLEXLAYOUT__TABSET_TABBAR_OUTER = "flexlayout__tabset_tabbar_outer",
     FLEXLAYOUT__TABSET_TABBAR_OUTER_ = "flexlayout__tabset_tabbar_outer_",
+    FLEXLAYOUT__TABSET_TABBAR_OUTER_ROTATE = "flexlayout__tabset_tabbar_outer_rotate",
 
     FLEXLAYOUT__TAB_BORDER = "flexlayout__tab_border",
     FLEXLAYOUT__TAB_BORDER_ = "flexlayout__tab_border_",
     FLEXLAYOUT__TAB_BUTTON = "flexlayout__tab_button",
     FLEXLAYOUT__TAB_BUTTON_STRETCH = "flexlayout__tab_button_stretch",
+    FLEXLAYOUT__TAB_BUTTON__CLOSABLE = "flexlayout__tab_button--closable",
     FLEXLAYOUT__TAB_BUTTON_CONTENT = "flexlayout__tab_button_content",
     FLEXLAYOUT__TAB_BUTTON_LEADING = "flexlayout__tab_button_leading",
     FLEXLAYOUT__TAB_BUTTON_OVERFLOW = "flexlayout__tab_button_overflow",

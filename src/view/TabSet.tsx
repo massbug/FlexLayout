@@ -31,7 +31,7 @@ export const TabSet = (props: ITabSetProps) => {
     const tabbarInnerRef = React.useRef<HTMLDivElement | null>(null);
     const stickyButtonsRef = React.useRef<HTMLDivElement | null>(null);
 
-    const { selfRef, position, userControlledLeft, hiddenTabs, onMouseWheel, tabsTruncated } = useTabOverflow(node, Orientation.HORZ, toolbarRef, stickyButtonsRef);
+    const { selfRef, userControlledLeft, hiddenTabs, onMouseWheel, tabsTruncated } = useTabOverflow(node, Orientation.HORZ, toolbarRef, stickyButtonsRef);
 
     const onOverflowClick = (event: React.MouseEvent<HTMLElement, MouseEvent>) => {
         const callback = layout.getShowOverflowMenu();
@@ -299,6 +299,8 @@ export const TabSet = (props: ITabSetProps) => {
     }
     tabStripClasses += " " + CLASSES.FLEXLAYOUT__TABSET_TABBAR_OUTER_ + node.getTabLocation();
 
+    tabStripClasses += " " + cm(CLASSES.FLEXLAYOUT__TABSET_TABBAR_HOVER_SHOW_TOOLBAR);
+
     if (node.isActive() && !showHeader) {
         tabStripClasses += " " + cm(CLASSES.FLEXLAYOUT__TABSET_SELECTED);
     }
@@ -312,6 +314,14 @@ export const TabSet = (props: ITabSetProps) => {
         if (tabNode.getTabSetClassName() !== undefined) {
             tabStripClasses += " " + tabNode.getTabSetClassName();
         }
+    }
+    
+    if (node.getRect().width <= node.getMinWidth()) {
+        tabStripClasses += " " + cm(CLASSES.FLEXLAYOUT__TABSET_TABBAR_OUTER_ROTATE);
+    }
+
+    if (hiddenTabs.length > 0) {
+        tabStripClasses += " " + cm(CLASSES.FLEXLAYOUT__TABSET_OVERFLOWED);
     }
 
     if (showHeader) {
@@ -353,6 +363,9 @@ export const TabSet = (props: ITabSetProps) => {
     }
 
     const tabStripStyle: { [key: string]: string } = { height: node.getTabStripHeight() + "px" };
+    if (node.getRect().width <= node.getMinWidth()) {
+        tabStripStyle.width = node._styleWithPosition().height;
+    }
     tabStrip = (
         <div className={tabStripClasses} style={tabStripStyle}
             data-layout-path={path + "/tabstrip"}
@@ -363,7 +376,7 @@ export const TabSet = (props: ITabSetProps) => {
             onTouchStart={onMouseDown}>
             <div ref={tabbarInnerRef} className={cm(CLASSES.FLEXLAYOUT__TABSET_TABBAR_INNER) + " " + cm(CLASSES.FLEXLAYOUT__TABSET_TABBAR_INNER_ + node.getTabLocation())}>
                 <div
-                    style={{ left: position, width: (isTabStretch? "100%": "10000px")}}
+                    style={{ left: 0 }}
                     className={cm(CLASSES.FLEXLAYOUT__TABSET_TABBAR_INNER_TAB_CONTAINER) + " " + cm(CLASSES.FLEXLAYOUT__TABSET_TABBAR_INNER_TAB_CONTAINER_ + node.getTabLocation())}
                 >
                     {tabs}

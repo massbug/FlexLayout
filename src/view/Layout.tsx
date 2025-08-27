@@ -256,9 +256,9 @@ export class Layout extends React.Component<ILayoutProps, ILayoutState> {
     /** @internal */
     private outlineDiv?: HTMLDivElement;
     /** @internal */
-    private edgeRectLength = 100;
+    private edgeRectLength = 160;
     /** @internal */
-    private edgeRectWidth = 10;
+    private edgeRectWidth = 5;
     /** @internal */
     private fnNewNodeDropped?: (node?: Node, event?: Event) => void;
     /** @internal */
@@ -521,34 +521,41 @@ export class Layout extends React.Component<ILayoutProps, ILayoutState> {
         }
 
         const edges: React.ReactNode[] = [];
-        const arrowIcon = this.icons.edgeArrow;
         if (this.state.showEdges) {
             const r = this.centerRect;
             const length = this.edgeRectLength;
             const width = this.edgeRectWidth;
             const offset = this.edgeRectLength / 2;
             const className = this.getClassName(CLASSES.FLEXLAYOUT__EDGE_RECT);
-            const radius = 50;
-            edges.push(<div key="North" style={{ top: r.y, left: r.x + r.width / 2 - offset, width: length, height: width, borderBottomLeftRadius: radius, borderBottomRightRadius: radius }} className={className + " " + this.getClassName(CLASSES.FLEXLAYOUT__EDGE_RECT_TOP)}>
-                <div style={{transform: "rotate(180deg)"}}>
-                    {arrowIcon}
-                </div>
-            </div>);
-            edges.push(<div key="West" style={{ top: r.y + r.height / 2 - offset, left: r.x, width: width, height: length, borderTopRightRadius: radius, borderBottomRightRadius: radius }} className={className + " " + this.getClassName(CLASSES.FLEXLAYOUT__EDGE_RECT_LEFT)}>
-                <div style={{transform: "rotate(90deg)"}}>
-                    {arrowIcon}
-                </div>
-            </div>);
-            edges.push(<div key="South" style={{ top: r.y + r.height - width, left: r.x + r.width / 2 - offset, width: length, height: width, borderTopLeftRadius: radius, borderTopRightRadius: radius }} className={className + " " + this.getClassName(CLASSES.FLEXLAYOUT__EDGE_RECT_BOTTOM)}>
-                <div>
-                    {arrowIcon}
-                </div>
-            </div>);
-            edges.push(<div key="East" style={{ top: r.y + r.height / 2 - offset, left: r.x + r.width - width, width: width, height: length, borderTopLeftRadius: radius, borderBottomLeftRadius: radius }} className={className + " " + this.getClassName(CLASSES.FLEXLAYOUT__EDGE_RECT_RIGHT)}>
-                <div style={{transform: "rotate(-90deg)"}}>
-                    {arrowIcon}
-                </div>
-            </div>);
+            const radius = 8;
+            edges.push(
+                <div
+                    key="North"
+                    style={{ top: r.y, left: r.x + r.width / 2 - offset, width: length, height: width, borderBottomLeftRadius: radius, borderBottomRightRadius: radius }}
+                    className={className}
+                ></div>
+            );
+            edges.push(
+                <div
+                    key="West"
+                    style={{ top: r.y + r.height / 2 - offset, left: r.x, width: width, height: length, borderTopRightRadius: radius, borderBottomRightRadius: radius }}
+                    className={className}
+                ></div>
+            );
+            edges.push(
+                <div
+                    key="South"
+                    style={{ top: r.y + r.height - width, left: r.x + r.width / 2 - offset, width: length, height: width, borderTopLeftRadius: radius, borderTopRightRadius: radius }}
+                    className={className}
+                ></div>
+            );
+            edges.push(
+                <div
+                    key="East"
+                    style={{ top: r.y + r.height / 2 - offset, left: r.x + r.width - width, width: width, height: length, borderTopLeftRadius: radius, borderBottomLeftRadius: radius }}
+                    className={className}
+                ></div>
+            );
         }
 
         // this.layoutTime = (Date.now() - this.start);
